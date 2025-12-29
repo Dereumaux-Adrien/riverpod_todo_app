@@ -1,0 +1,5 @@
+package com.platyapps.fast_start_new_project
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
