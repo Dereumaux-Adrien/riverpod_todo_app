@@ -33,10 +33,12 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
+  # ignore: sort_pub_dependencies
   cupertino_icons: ^1.0.8
   dio: ^5.9.0
   flutter_riverpod: ^3.1.0
   json_annotation: ^4.9.0
+  retrofit: ^4.9.2
   riverpod_annotation: ^4.0.0
 
 dev_dependencies:
@@ -48,22 +50,23 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
+  # ignore: sort_pub_dependencies
   custom_lint: ^0.8.1
   build_runner: ^2.10.4
   freezed_annotation: ^3.1.0
   flutter_lints: ^6.0.0
   freezed: ^3.2.3
   json_serializable: ^6.11.2
+  retrofit_generator: ^10.0.1
   riverpod_generator: ^4.0.0+1
   riverpod_lint: ^3.1.0
+  very_good_analysis: ^10.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
 flutter:
-  assets:
-    - assets/golden-garden-steak-bowl.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
