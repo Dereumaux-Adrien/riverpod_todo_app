@@ -1,31 +1,25 @@
 import 'package:fast_start_new_project/features/todo/models/todo.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter/material.dart';
 
-part 'todo_list_controller.g.dart';
+final todoListControllerSingleton = TodoListController();
 
-@riverpod
-class TodoListController extends _$TodoListController {
-  @override
-  Future<List<Todo>> build() async {
-    return [];
-  }
+class TodoListController with ChangeNotifier {
+  final List<Todo> _todoList = [];
+
+  List<Todo> get todoList => _todoList;
 
   Future<void> addTodo(String text) async {
-    state = AsyncValue.data([
-      ...(state.requireValue),
-      Todo(text.trim()),
-    ]);
+    _todoList.add(Todo(text.trim()));
+    notifyListeners();
   }
 
   Future<void> toggleTodo(int index) async {
-    final list = state.requireValue;
-    list[index] = list[index].toggle();
-    state = AsyncValue.data([...list]);
+    _todoList[index] = _todoList[index].toggle();
+    notifyListeners();
   }
 
   Future<void> removeTodo(int index) async {
-    final list = state.requireValue;
-    list[index] = list.removeAt(index);
-    state = AsyncValue.data([...list]);
+    _todoList.removeAt(index);
+    notifyListeners();
   }
 }

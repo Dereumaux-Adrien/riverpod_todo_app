@@ -26,13 +26,13 @@ class TodoHomePage extends ConsumerWidget {
 
                     decoration: const InputDecoration(labelText: 'Neue Aufgabe'),
 
-                    onSubmitted: (_) => ref.read(todoListControllerProvider.notifier).addTodo(_controller.text),
+                    onSubmitted: (_) => todoListControllerSingleton.addTodo(_controller.text),
                   ),
                 ),
 
                 IconButton(
                   icon: const Icon(Icons.add),
-                  onPressed: () => ref.read(todoListControllerProvider.notifier).addTodo(_controller.text),
+                  onPressed: () => todoListControllerSingleton.addTodo(_controller.text),
                 ),
               ],
             ),
