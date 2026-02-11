@@ -1,15 +1,14 @@
 import 'package:fast_start_new_project/features/todo/state/todo_list_controller.dart';
 import 'package:fast_start_new_project/features/todo/ui/todo_list_view.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class TodoHomePage extends ConsumerWidget {
+class TodoHomePage extends StatelessWidget {
   TodoHomePage({super.key});
 
   final TextEditingController _controller = TextEditingController();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Todo App')),
 
