@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TodoListTile extends ConsumerWidget {
-  const TodoListTile({required this.todo, required this.index, super.key});
+  const TodoListTile({
+    required this.todo,
+    required this.index,
+    super.key,
+  });
 
   final Todo todo;
   final int index;
@@ -16,15 +20,13 @@ class TodoListTile extends ConsumerWidget {
         todo.text,
         style: TextStyle(decoration: todo.done ? TextDecoration.lineThrough : null),
       ),
-
       leading: Checkbox(
         value: todo.done,
-        onChanged: (_) => ref.read(todoListControllerProvider.notifier).toggleTodo(index),
+        onChanged: (_) => ref.read(todoListControllerProvider.notifier).toggleTodo(todo),
       ),
-
       trailing: IconButton(
-        icon: const Icon(Icons.delete),
-        onPressed: () => ref.read(todoListControllerProvider.notifier).removeTodo(index),
+        icon: Icon(todo.deleted ? Icons.restore_from_trash : Icons.delete),
+        onPressed: () => ref.read(todoListControllerProvider.notifier).toggleDeletedTodo(todo),
       ),
     );
   }
