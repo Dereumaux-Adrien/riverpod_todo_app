@@ -12,6 +12,8 @@ class Todo {
 
   final bool deleted;
 
+  /// Is unnecessary ion the end since the list is saved while containing all the todos in the order they were added
+  /// To organize them by date/time of creation, we simply need to reverse the list or not!
   final DateTime creationDateTime;
 
   Todo toggle() {

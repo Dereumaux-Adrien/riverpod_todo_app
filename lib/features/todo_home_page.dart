@@ -1,5 +1,6 @@
 import 'package:fast_start_new_project/features/todo/state/todo_list_controller.dart';
 import 'package:fast_start_new_project/features/todo/ui/todo_list_filter.dart';
+import 'package:fast_start_new_project/features/todo/ui/todo_list_sort_by.dart';
 import 'package:fast_start_new_project/features/todo/ui/todo_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,7 +35,13 @@ class TodoHomePage extends ConsumerWidget {
               ],
             ),
           ),
-          const TodoListFilter(),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [TodoListFilter(), TodoListSortBy()],
+            ),
+          ),
           const Expanded(
             child: TodoListView(),
           ),

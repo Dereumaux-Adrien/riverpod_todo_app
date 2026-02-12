@@ -19,9 +19,14 @@ class TodoListFilter extends ConsumerWidget {
       onChanged: (FilterOption? value) {
         ref.read(todoListFilterControllerProvider.notifier).updateFilter(value);
       },
-      items: FilterOption.values.map<DropdownMenuItem<FilterOption>>((FilterOption value) {
-        return DropdownMenuItem<FilterOption>(value: value, child: Text(value.filterText));
-      }).toList(),
+      items: FilterOption.values.map<DropdownMenuItem<FilterOption>>(
+        (FilterOption value) {
+          return DropdownMenuItem<FilterOption>(
+            value: value,
+            child: Text(value.filterText),
+          );
+        },
+      ).toList(),
     );
   }
 }
